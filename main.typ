@@ -10,31 +10,23 @@
   date: [2026 年 12 月],
 )
 
-#section("绪论")[
+#section("Ours Method")[
   #slide(
-    title: [在此输入页标题],
+    title: [一个基础的物理现实观察],
   )[
-    #set par(leading: 0.72em)
-    在此输入正文。正文默认左对齐；每段控制在三至四行，段间不额外留白。
-    #v(8pt)
-    #formula(
-      $ integral_a^b f(x) dif x = F(b) - F(a) $,
-      tag: "1",
-    )
-  ]
+    Yan2018 使用了一个 Gabor Kernel 作为平面对光波相位影响的代理（Planar Proxy）：
 
-  #slide(
-    title: [第二页标题],
-  )[
-    第二页正文占位。每次新建 section，目录会自动重排，并高亮当前章节。
+    $ R^star(bold(s)) = w(bold(s) - bold(x)_c) xi_2 upright(e)^(-upright(bold(i)) 2 pi / lambda xi_3 H(bold(s))) $
+
+    以上公式描述了一个高度为 $H(bold(s))$ 的表面对光波所产生的相位差 $Delta phi$。
   ]
 ]
 
-#section("方法")[
+#section("Method")[
   #slide(
-    title: [第三页标题],
+    title: [第二页标题],
   )[
-    这一页属于第二个 section，进入本节时目录会自动把“方法”标为当前章节。
+    正文直接写。字号、行距、公式居中与编号都由模板自动处理。
   ]
 ]
 

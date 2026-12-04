@@ -68,6 +68,8 @@
     first-line-indent: 0em,
   )
   show math.equation: set text(font: mathfont, size: 1em)
+  set math.equation(numbering: n => text(size: 22pt, fill: wine, font: "Linux Libertine")[(#n)])
+  show math.equation.where(block: true): it => block(above: 0.75em, below: 0.75em, it)
   set list(
     indent: 0.9em,
     body-indent: 0.38em,
@@ -246,9 +248,5 @@
   list(..items)
 }
 
-#let formula(body, tag: none) = block(width: 100%, above: 8pt, below: 8pt, {
-  align(center, body)
-  if tag != none {
-    place(right + horizon, text(size: 22pt, fill: wine, font: "Linux Libertine")[(#tag)])
-  }
-})
+// compatibility: old files may still call #formula(...); numbering is automatic now
+#let formula(body, tag: none) = body
