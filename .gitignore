@@ -1,0 +1,27 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Typst build artifacts
+.typst/
+*.aux
+*.log
+*.out
+*.synctex.gz
+
+# Local toolchain / scratch files
+.tools/
+*.tmp
+*.bak
+
+# Compiled PDFs: keep the two demo files, ignore local rebuilds
+*.pdf
+!cuc-slides.pdf
+!starter.pdf
