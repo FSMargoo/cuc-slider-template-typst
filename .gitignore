@@ -21,7 +21,5 @@
 *.tmp
 *.bak
 
-# Compiled PDFs: keep the two demo files, ignore local rebuilds
+# Compiled documents
 *.pdf
-!cuc-slides.pdf
-!starter.pdf
