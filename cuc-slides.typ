@@ -246,6 +246,6 @@
 #let formula(body, tag: none) = block(width: 100%, above: 8pt, below: 8pt, {
   align(center, body)
   if tag != none {
-    place(right + horizon, text(size: 11.5pt, fill: gray, font: "Linux Libertine")[(#tag)])
+    place(right + horizon, text(size: 18pt, fill: wine, font: "Linux Libertine")[(#tag)])
   }
 })
