@@ -10,6 +10,16 @@
   date: [2026 年 12 月],
 )
 
+#toc-slide(
+  entries: (
+    [第一章 · 章节标题],
+    [第二章 · 章节标题],
+    [第三章 · 章节标题],
+    [结语 · 讨论],
+  ),
+  active: 0,
+)
+
 #slide(
   kicker: [SECTION 01],
   title: [在此输入页标题],
