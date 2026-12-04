@@ -10,20 +10,10 @@
   date: [2026 年 12 月],
 )
 
-#toc-slide(
-  entries: (
-    [第一章 · 章节标题],
-    [第二章 · 章节标题],
-    [第三章 · 章节标题],
-    [结语 · 讨论],
-  ),
-  active: 0,
-)
+#menu-slide()
 
 #slide(
-  kicker: [SECTION 01],
   title: [在此输入页标题],
-  lead: [在此输入一句导语。],
 )[
   #set par(leading: 0.72em)
   #text(size: 16.2pt)[
@@ -34,6 +24,14 @@
     $ integral_a^b f(x) dif x = F(b) - F(a) $,
     tag: "1",
   )
+]
+
+#slide(
+  title: [第二页标题],
+)[
+  #text(size: 16.2pt)[
+    第二页正文占位。目录会自动收集所有带标题的页面，不需要手写条目。
+  ]
 ]
 
 #end-slide()

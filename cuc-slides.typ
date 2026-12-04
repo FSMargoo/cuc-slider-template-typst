@@ -118,32 +118,22 @@
 // ============================================================
 #let slide(
   title: none,
-  kicker: none,
-  lead: none,
   body,
 ) = page(
   width: page-width, height: page-height, margin: 0pt, fill: white,
   {
     place(left + top, dx: 58pt, dy: 0pt, cuc-mark(87pt))
 
-    pad(left: 58pt, right: 44pt, top: 108pt, bottom: 22pt, {
-      if kicker != none {
-        text(size: 7.2pt, fill: wine, tracking: 0.14em)[#smallcaps(kicker)]
-        v(3pt)
-      }
-      if title != none {
-        text(size: 27pt, weight: "regular", fill: wine, tracking: 0.003em)[#title]
-      }
-      if lead != none {
-        v(5pt)
-        block(width: 92%)[
-          #set par(leading: 1.5em)
-          #text(size: 12.2pt, fill: gray)[#lead]
-        ]
-      }
-      v(13pt)
-      body
-    })
+    if title != none {
+      // invisible heading for the automatic menu
+      place(left + top, hide(heading(level: 1, title)))
+      // title sits to the right of the logo, as in the reference
+      place(left + top, dx: 174pt, dy: 50pt, block(width: 730pt)[
+        #text(size: 28pt, weight: "regular", fill: wine, tracking: 0.003em)[#title]
+      ])
+    }
+
+    pad(left: 58pt, right: 44pt, top: 198pt, bottom: 22pt, body)
 
     place(right + bottom, dx: -44pt, dy: -17pt, context text(
       size: 7.6pt, fill: lightgray, font: "Linux Libertine",
@@ -152,11 +142,9 @@
 )
 
 // ============================================================
-//  TABLE OF CONTENTS
+//  AUTOMATIC MENU
 // ============================================================
-#let toc-slide(
-  entries: (),
-  active: 0,
+#let menu-slide(
   title: [Table of Contents],
   subtitle: [CUC · 2026],
 ) = page(
@@ -172,20 +160,18 @@
     ])
 
     place(left + top, dx: 58pt, dy: 203pt, block(width: 620pt, {
-      for (i, entry) in entries.enumerate() {
-        let on = i == active
-        block(below: 30pt)[
+      show outline.entry: it => {
+        let h = it.element
+        link(h.location(), block(below: 28pt)[
           #grid(
             columns: (auto, 1fr), column-gutter: 13pt,
             align: (left + horizon, left + horizon),
-            triangle(8.5pt, if on { white } else { white.transparentize(52%) }),
-            text(
-              size: 19pt, weight: "regular",
-              fill: if on { white } else { white.transparentize(52%) },
-            )[#entry],
+            triangle(8.5pt, white),
+            text(size: 19pt, weight: "regular", fill: white)[#h.body],
           )
-        ]
+        ])
       }
+      outline(title: none, depth: 1)
     }))
 
     place(right + bottom, dx: -44pt, dy: -17pt, context text(
@@ -265,6 +251,6 @@
 #let formula(body, tag: none) = block(width: 100%, above: 8pt, below: 8pt, {
   align(center, body)
   if tag != none {
-    place(right + horizon, text(size: 7.4pt, fill: gray, font: "Linux Libertine")[(#tag)])
+    place(right + horizon, text(size: 11.5pt, fill: gray, font: "Linux Libertine")[(#tag)])
   }
 })
