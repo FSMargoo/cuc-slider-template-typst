@@ -97,8 +97,8 @@
     place(right + bottom, dx: 6pt, dy: 20pt, image(building-path, width: 480pt))
 
     place(left + top, dx: 60pt, dy: 184pt, block(width: 470pt, {
-      set par(leading: 0.80em, spacing: 0.8em)
-      text(size: 40pt, weight: "bold", fill: wine, tracking: 0.005em)[#title]
+      set par(leading: 0.62em, spacing: 0.8em)
+      text(size: 44pt, weight: "black", fill: wine, tracking: 0.004em)[#title]
       v(8pt)
       block[
         #set par(leading: 1.2em)
@@ -126,16 +126,25 @@
 ) = page(
   width: page-width, height: page-height, margin: 0pt, fill: white,
   {
-    place(left + top, dx: 58pt, dy: 0pt, cuc-mark(87pt))
-
-    if title != none {
-      // title sits to the right of the logo, as in the reference
-      place(left + top, dx: 174pt, dy: 50pt, block(width: 730pt)[
-        #text(size: 28pt, weight: "bold", fill: wine, tracking: 0.003em)[#title]
-      ])
-    }
-
-    pad(left: 58pt, right: 44pt, top: 198pt, bottom: 22pt, body)
+    pad(left: 58pt, right: 44pt, top: 0pt, bottom: 22pt, {
+      if title != none {
+        grid(
+          columns: (116pt, 1fr),
+          column-gutter: 0pt,
+          align: (left + top, left + top),
+          cuc-mark(87pt),
+          block(width: 730pt)[
+            #v(18pt)
+            #text(size: 34pt, weight: "black", fill: wine, tracking: 0.002em)[#title]
+          ],
+        )
+        v(12pt)
+      } else {
+        cuc-mark(87pt)
+        v(12pt)
+      }
+      body
+    })
 
     place(right + bottom, dx: -44pt, dy: -17pt, context text(
       size: 7.6pt, fill: lightgray, font: "Linux Libertine",
@@ -162,11 +171,11 @@
 
       place(left + top, dx: 58pt, dy: 31pt, cuc-mark(57pt, square: false))
       place(left + top, dx: 174pt, dy: 49pt, block[
-        #text(size: 28pt, weight: "bold", fill: white, tracking: 0.004em)[Table of Contents]
+        #text(size: 30pt, weight: "black", fill: white, tracking: 0.004em)[Table of Contents]
         #v(3pt)
         #context text(
-          size: 13pt, weight: "regular",
-          fill: white.transparentize(25%),
+          size: 15pt, weight: "regular",
+          fill: white.transparentize(22%),
         )[#section-counter.get().at(0) #h(0.35em) #title]
       ])
 
