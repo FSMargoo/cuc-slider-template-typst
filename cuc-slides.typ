@@ -18,7 +18,9 @@
 
 // ---------- type -------------------------------------------
 #let serif = (
-  "Linux Libertine", "Libertinus Serif", "Songti SC", "STSong", "Times New Roman",
+  "Linux Libertine", "Libertinus Serif",
+  "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC",
+  "STSong", "Times New Roman",
 )
 #let mathfont = "New Computer Modern Math"
 
@@ -55,7 +57,7 @@
     fill: white,
   )
   set text(
-    font: serif, size: 15.5pt, fill: ink,
+    font: serif, size: 16.5pt, fill: ink,
     lang: "zh", region: "cn",
     features: ("kern", "liga"),
   )
