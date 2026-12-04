@@ -15,7 +15,7 @@
     title: [在此输入页标题],
   )[
     #set par(leading: 0.72em)
-    #text(size: 19.5pt)[
+    #text(size: 22pt)[
       在此输入正文。正文默认左对齐；每段控制在三至四行，段间不额外留白。
     ]
     #v(8pt)
@@ -28,7 +28,7 @@
   #slide(
     title: [第二页标题],
   )[
-    #text(size: 19.5pt)[
+    #text(size: 22pt)[
       第二页正文占位。每次新建 section，目录会自动重排，并高亮当前章节。
     ]
   ]
@@ -38,7 +38,7 @@
   #slide(
     title: [第三页标题],
   )[
-    #text(size: 19.5pt)[
+    #text(size: 22pt)[
       这一页属于第二个 section，进入本节时目录会自动把“方法”标为当前章节。
     ]
   ]
