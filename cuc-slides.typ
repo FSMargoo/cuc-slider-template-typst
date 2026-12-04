@@ -57,7 +57,7 @@
     fill: white,
   )
   set text(
-    font: serif, size: 16.5pt, fill: ink,
+    font: serif, size: 19.5pt, fill: ink,
     lang: "zh", region: "cn",
     features: ("kern", "liga"),
   )
@@ -248,6 +248,6 @@
 #let formula(body, tag: none) = block(width: 100%, above: 8pt, below: 8pt, {
   align(center, body)
   if tag != none {
-    place(right + horizon, text(size: 18pt, fill: wine, font: "Linux Libertine")[(#tag)])
+    place(right + horizon, text(size: 20pt, fill: wine, font: "Linux Libertine")[(#tag)])
   }
 })
