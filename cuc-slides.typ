@@ -27,6 +27,10 @@
 #let page-height = 540pt
 
 // ---------- small utilities --------------------------------
+#let two(n) = if n < 10 { "0" + str(n) } else { str(n) }
+
+#let section-counter = counter("section")
+
 #let triangle(size, color) = box(
   width: size * 0.78, height: size,
   place(left + top, polygon(
@@ -94,7 +98,7 @@
 
     place(left + top, dx: 60pt, dy: 184pt, block(width: 470pt, {
       set par(leading: 0.80em, spacing: 0.8em)
-      text(size: 40pt, weight: "regular", fill: wine, tracking: 0.005em)[#title]
+      text(size: 40pt, weight: "bold", fill: wine, tracking: 0.005em)[#title]
       v(8pt)
       block[
         #set par(leading: 1.2em)
@@ -125,11 +129,9 @@
     place(left + top, dx: 58pt, dy: 0pt, cuc-mark(87pt))
 
     if title != none {
-      // invisible heading for the automatic menu
-      place(left + top, hide(heading(level: 1, title)))
       // title sits to the right of the logo, as in the reference
       place(left + top, dx: 174pt, dy: 50pt, block(width: 730pt)[
-        #text(size: 28pt, weight: "regular", fill: wine, tracking: 0.003em)[#title]
+        #text(size: 28pt, weight: "bold", fill: wine, tracking: 0.003em)[#title]
       ])
     }
 
@@ -142,76 +144,60 @@
 )
 
 // ============================================================
-//  AUTOMATIC MENU
+//  SECTION + AUTOMATIC CURRENT-SECTION MENU
 // ============================================================
-#let menu-slide(
-  title: [Table of Contents],
-  subtitle: [CUC · 2026],
-) = page(
-  width: page-width, height: page-height, margin: 0pt, fill: wine,
-  {
-    set text(fill: white)
+#let section(
+  title,
+  body,
+) = {
+  section-counter.step()
 
-    place(left + top, dx: 58pt, dy: 31pt, cuc-mark(57pt, square: false))
-    place(left + top, dx: 174pt, dy: 49pt, block[
-      #text(size: 28pt, weight: "regular", fill: white, tracking: 0.004em)[#title]
-      #v(3pt)
-      #text(size: 9.6pt, fill: white.transparentize(48%), tracking: 0.13em)[#subtitle]
-    ])
+  page(
+    width: page-width, height: page-height, margin: 0pt, fill: wine,
+    {
+      set text(fill: white)
 
-    place(left + top, dx: 58pt, dy: 203pt, block(width: 620pt, {
-      show outline.entry: it => {
-        let h = it.element
-        link(h.location(), block(below: 28pt)[
-          #grid(
-            columns: (auto, 1fr), column-gutter: 13pt,
-            align: (left + horizon, left + horizon),
-            triangle(8.5pt, white),
-            text(size: 19pt, weight: "regular", fill: white)[#h.body],
-          )
-        ])
-      }
-      outline(title: none, depth: 1)
-    }))
+      // the section heading lives on the menu page, but stays invisible
+      place(left + top, hide(heading(level: 1, title)))
 
-    place(right + bottom, dx: -44pt, dy: -17pt, context text(
-      size: 7.6pt, fill: white.transparentize(55%), font: "Linux Libertine",
-    )[#counter(page).display("01")])
-  },
-)
+      place(left + top, dx: 58pt, dy: 31pt, cuc-mark(57pt, square: false))
+      place(left + top, dx: 174pt, dy: 49pt, block[
+        #text(size: 28pt, weight: "bold", fill: white, tracking: 0.004em)[Table of Contents]
+        #v(3pt)
+        #context text(
+          size: 13pt, weight: "regular",
+          fill: white.transparentize(25%),
+        )[#section-counter.get().at(0) #h(0.35em) #title]
+      ])
 
-// ============================================================
-//  SECTION DIVIDER
-// ============================================================
-#let section-slide(
-  number: "01",
-  title: [章节标题],
-  subtitle: none,
-) = page(
-  width: page-width, height: page-height, margin: 0pt, fill: wine,
-  {
-    set text(fill: white)
-    place(left + top, dx: 58pt, dy: 31pt, cuc-mark(57pt, square: false))
-    place(right + top, dx: -30pt, dy: 86pt, text(
-      font: "Linux Libertine", size: 190pt,
-      fill: white.transparentize(93%),
-      stroke: 0.55pt + white.transparentize(68%),
-    )[#number])
+      place(left + top, dx: 58pt, dy: 203pt, block(width: 620pt, context {
+        let hs = query(heading.where(level: 1))
+        let current = section-counter.get().at(0)
 
-    place(left + top, dx: 58pt, dy: 210pt, block(width: 560pt)[
-      #text(size: 7.2pt, fill: white.transparentize(45%), tracking: 0.16em)[SECTION]
-      #v(8pt)
-      #text(size: 40pt, weight: "regular", fill: white)[#title]
-      #if subtitle != none {
-        v(8pt)
-        block(width: 470pt)[
-          #set par(leading: 1.55em)
-          #text(size: 11.8pt, fill: white.transparentize(35%))[#subtitle]
-        ]
-      }
-    ])
-  },
-)
+        for (i, h) in hs.enumerate() {
+          let on = i == current - 1
+          link(h.location(), block(below: 28pt)[
+            #grid(
+              columns: (auto, 1fr), column-gutter: 13pt,
+              align: (left + horizon, left + horizon),
+              triangle(8.5pt, if on { white } else { white.transparentize(52%) }),
+              text(
+                size: 19pt, weight: if on { "bold" } else { "regular" },
+                fill: if on { white } else { white.transparentize(52%) },
+              )[#h.body],
+            )
+          ])
+        }
+      }))
+
+      place(right + bottom, dx: -44pt, dy: -17pt, context text(
+        size: 7.6pt, fill: white.transparentize(55%), font: "Linux Libertine",
+      )[#counter(page).display("01")])
+    },
+  )
+
+  body
+}
 
 // ============================================================
 //  Q & A
