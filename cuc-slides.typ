@@ -67,7 +67,7 @@
     justify: false,
     first-line-indent: 0em,
   )
-  show math.equation: set text(font: mathfont, size: 1.04em)
+  show math.equation: set text(font: mathfont, size: 1em)
   set list(
     indent: 0.9em,
     body-indent: 0.38em,
@@ -129,6 +129,7 @@
   width: page-width, height: page-height, margin: 0pt, fill: white,
   {
     pad(left: 58pt, right: 44pt, top: 0pt, bottom: 22pt, {
+      set text(size: 22pt)
       if title != none {
         grid(
           columns: (116pt, 1fr),
